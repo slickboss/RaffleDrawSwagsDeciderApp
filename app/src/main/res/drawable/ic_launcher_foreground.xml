@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Trophy Cup Base & Body -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M66,32H42c-2.2,0 -4,1.8 -4,4v12c0,7.7 6.3,14 14,14 7.7,0 14,-6.3 14,-14V36C70,33.8 68.2,32 66,32z" />
+
+    <!-- Trophy Inner Gold Highlight -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M64,34H44c-1.1,0 -2,0.9 -2,2v10c0,6.6 5.4,12 12,12 6.6,0 12,-5.4 12,-12V36C66,34.9 65.1,34 64,34z" />
+
+    <!-- Trophy Stem & Base Stand -->
+    <path
+        android:fillColor="#D97706"
+        android:pathData="M51,62h6v8h-6z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M42,70h24v6H42z" />
+
+    <!-- Trophy Left & Right Handles -->
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M38,36h-4c-3.3,0 -6,2.7 -6,6 0,3.3 2.7,6 6,6h4v-4h-4c-1.1,0 -2,-0.9 -2,-2 0,-1.1 0.9,-2 2,-2h4V36z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M70,36h4c1.1,0 2,0.9 2,2 0,1.1 -0.9,2 -2,2h-4v4h4c3.3,0 6,-2.7 6,-6 0,-3.3 -2.7,-6 -6,-6h-4V36z" />
+
+    <!-- Pink Gift Box Base below trophy -->
+    <path
+        android:fillColor="#EC4899"
+        android:pathData="M36,76h36v12H36z" />
+    <path
+        android:fillColor="#F472B6"
+        android:pathData="M51,76h6v12h-6z" />
+
+    <!-- Lucky Star Sparkles -->
+    <!-- Top Right Sparkle -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78,28l2,5 5,2 -5,2 -2,5 -2,-5 -5,-2 5,-2z" />
+    <!-- Top Left Sparkle -->
+    <path
+        android:fillColor="#FEF08A"
+        android:pathData="M30,24l1.5,3.5 3.5,1.5 -3.5,1.5 -1.5,3.5 -1.5,-3.5 -3.5,-1.5 3.5,-1.5z" />
+
+</vector>

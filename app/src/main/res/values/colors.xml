@@ -1,6 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#008577</color>
-    <color name="colorPrimaryDark">#00574B</color>
-    <color name="colorAccent">#D81B60</color>
+    <color name="colorPrimary">#6366F1</color>
+    <color name="colorPrimaryDark">#6366F1</color>
+    <color name="colorAccent">#EC4899</color>
+    <color name="colorSecondary">#EC4899</color>
+
+    <color name="bg_main">#F1F5F9</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="input_bg">#FFFFFF</color>
+    <color name="text_main">#263244</color>
+    <color name="text_muted">#64748B</color>
+    <color name="chip_bg">#F1F5F9</color>
+    <color name="chip_stroke">#CBD5E1</color>
+    <color name="border_color">#E2E8F0</color>
+    <color name="dialog_bg">#FFFFFF</color>
+    <color name="dialog_preview_bg">#F1F5F9</color>
+    <color name="statusBarColor">#6366F1</color>
+    <color name="nav_bg">#FFFFFF</color>
+    <color name="winner_card_bg">#6366F1</color>
 </resources>

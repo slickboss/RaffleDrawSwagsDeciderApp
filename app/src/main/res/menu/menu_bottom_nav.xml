@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_participants"
+        android:icon="@drawable/ic_people"
+        android:title="Participants" />
+    <item
+        android:id="@+id/nav_swag"
+        android:icon="@drawable/ic_gift"
+        android:title="Swag Prizes" />
+    <item
+        android:id="@+id/nav_about"
+        android:icon="@drawable/ic_info"
+        android:title="About" />
+</menu>

@@ -1,86 +1,77 @@
 package com.slickboss.raffledrawswagdeciderapp
 
-import android.graphics.Color
 import android.os.Bundle
-import com.google.android.material.snackbar.Snackbar
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import android.view.Menu
-import android.view.MenuItem
-
-import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.android.synthetic.main.content_main.*
-import java.util.*
+import androidx.fragment.app.Fragment
+import com.slickboss.raffledrawswagdeciderapp.databinding.ActivityMainBinding
+import com.slickboss.raffledrawswagdeciderapp.helper.ThemeManager
+import com.slickboss.raffledrawswagdeciderapp.ui.AboutFragment
+import com.slickboss.raffledrawswagdeciderapp.ui.ParticipantDrawFragment
+import com.slickboss.raffledrawswagdeciderapp.ui.SwagDrawFragment
+import com.slickboss.raffledrawswagdeciderapp.viewmodel.RaffleViewModel
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityMainBinding
+    private val viewModel: RaffleViewModel by viewModels()
 
-    val nameList = arrayListOf(" ", " ", " ", " ", "Kotlin")
-    private val changeColor = arrayListOf("#39add1", "#e15258", "#f9845b", "#7d669e", "#838cc7")
-
-
-
-
-
-
+    private val participantFragment by lazy { ParticipantDrawFragment() }
+    private val swagFragment by lazy { SwagDrawFragment() }
+    private val aboutFragment by lazy { AboutFragment() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ThemeManager.applyTheme(this)
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
-        setSupportActionBar(toolbar)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        setSupportActionBar(binding.toolbar)
+        supportActionBar?.setDisplayShowTitleEnabled(false)
 
+        setupNavigation()
+        setupThemeToggle()
 
-
-        decideButton.setOnClickListener{
-            val random = Random()
-            val randomName = random.nextInt(nameList.count())
-
-            val randomColor = random.nextInt(changeColor.count())
-            val color:String = changeColor[randomColor]
-            val colorSet:Int = Color.parseColor(color)
-
-            //  winnerText.text="You just won yourself a swag"
-            winnerText.text="You just won yourself a swag"  + " - "  + nameList[randomName]
-            decideButton.setTextColor(colorSet)
-            //    println("it is working")
-
-        }
-        ;
-        addButton.setOnClickListener{
-            val newName = addName.text.toString()
-            nameList.add(newName)
-            addName.text.clear()
-
-
-        }
-
-
-
-
-
-
-
-
-
-
-        fab.setOnClickListener { view ->
-            Snackbar.make(view, "Replace with your own action", Snackbar.LENGTH_LONG)
-                    .setAction("Action", null).show()
+        // Set default landing page to SwagDraw
+        if (savedInstanceState == null) {
+            switchFragment(participantFragment, "SwagDraw")
         }
     }
 
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        // Inflate the menu; this adds items to the action bar if it is present.
-        menuInflater.inflate(R.menu.menu_main, menu)
-        return true
+    private fun setupThemeToggle() {
+        val isDark = ThemeManager.isDarkMode(this)
+        binding.btnThemeToggle.setImageResource(if (isDark) R.drawable.ic_theme_sun else R.drawable.ic_theme_moon)
+
+        binding.btnThemeToggle.setOnClickListener {
+            val currentDark = ThemeManager.isDarkMode(this)
+            ThemeManager.setDarkMode(this, !currentDark)
+            recreate()
+        }
     }
 
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
-        return when (item.itemId) {
-            R.id.action_settings -> true
-            else -> super.onOptionsItemSelected(item)
+    private fun setupNavigation() {
+        binding.bottomNavigation.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_participants -> {
+                    switchFragment(participantFragment, "SwagDraw")
+                    true
+                }
+                R.id.nav_swag -> {
+                    switchFragment(swagFragment, "SwagDraw")
+                    true
+                }
+                R.id.nav_about -> {
+                    switchFragment(aboutFragment, "About SwagLuckyDraw")
+                    true
+                }
+                else -> false
+            }
         }
+    }
+
+    private fun switchFragment(fragment: Fragment, title: String) {
+        binding.tvToolbarTitle.text = title
+        supportFragmentManager.beginTransaction()
+            .replace(binding.fragmentContainer.id, fragment)
+            .commit()
     }
 }
