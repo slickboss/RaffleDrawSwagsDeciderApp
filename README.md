@@ -5,7 +5,7 @@ The APK can be downloaded here: https://github.com/slickboss/RaffleDrawSwagsDeci
 
 ### Home Screen
 
-[SwagDraw Home Screen] SwagDraw-v2.0.0-screen-1.png
+![SwagDraw Home Screen](SwagDraw-v2.0.0-screen-1.png)
  
 Key Features:
 - Add Participants
