@@ -12,4 +12,3 @@ Key Features:
 - Bulk Import: Import participants from Excel and CSV spreadsheets.
 - Random Winner Selection: Conduct live random draws to select lucky winners.
 - Giveaway Management: Simplify the process of organising events, giveaways, and swag distribution.
-What's Included in Version 2.0.0
